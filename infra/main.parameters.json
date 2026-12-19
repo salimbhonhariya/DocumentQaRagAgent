@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "searchLocation": { "value": "${SEARCH_LOCATION=}" },
+    "appExists": { "value": "${SERVICE_APP_RESOURCE_EXISTS=false}" },
+    "authClientId": { "value": "${AUTH_CLIENT_ID=}" },
+    "developerPrincipalId": { "value": "${DEVELOPER_PRINCIPAL_ID=}" },
+    "enableDocumentIntelligence": { "value": "${ENABLE_DOCUMENT_INTELLIGENCE=false}" },
+    "enableMalwareScanning": { "value": "${ENABLE_MALWARE_SCANNING=false}" },
+    "chatModelName": { "value": "${CHAT_MODEL_NAME=gpt-5.4-mini}" },
+    "chatModelVersion": { "value": "${CHAT_MODEL_VERSION=2026-03-17}" },
+    "chatModelSku": { "value": "${CHAT_MODEL_SKU=DataZoneStandard}" }
+  }
+}

@@ -1,0 +1,20 @@
+# Local demo: the real app, the Azurite storage emulator, local search and a sample AI.
+# No Azure account needed. Start with: docker compose up --build
+name: docqa
+services:
+  app:
+    build: { context: ., dockerfile: src/Api/Dockerfile }
+    ports: ["127.0.0.1:${APP_PORT:-8080}:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Storage__Provider: Azurite
+      # The emulator shortcut: no account key needed.
+      Storage__AzuriteConnectionString: UseDevelopmentStorage=true;DevelopmentStorageProxyUri=http://azurite
+      Upload__MaxBytes: ${MAX_UPLOAD_BYTES:-20971520}
+    depends_on: [azurite]
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    command: azurite --silent --location /data --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
+    volumes: ["azurite:/data"]
+volumes:
+  azurite:

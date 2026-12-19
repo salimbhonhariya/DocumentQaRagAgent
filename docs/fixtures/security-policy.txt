@@ -1,0 +1,9 @@
+Contoso Information Security Policy (fictional sample)
+
+Passwords must contain at least 14 characters. Multi-factor authentication is mandatory for every account.
+
+Lost or stolen laptops must be reported to the security team within 4 hours. Reports go to the security hotline.
+
+Customer data is classified as Confidential. Confidential data must be encrypted at rest and in transit, and must never be copied to personal devices.
+
+Access reviews take place every quarter. Accounts unused for 90 days are disabled automatically.

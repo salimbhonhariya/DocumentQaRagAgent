@@ -1,0 +1,17 @@
+bin/
+obj/
+node_modules/
+dist/
+TestResults/
+.vs/
+.vscode/*
+*.user
+
+# Local settings and secrets - never commit
+.env
+.env.*
+!.env.example
+.azure/
+appsettings.Local.json
+*.pfx
+*.pem

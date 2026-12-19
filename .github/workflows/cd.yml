@@ -1,0 +1,65 @@
+# Tests, then deploys to Azure on every push to main. GitHub signs in with OpenID
+# Connect, so there's no client secret or publish profile. Until the repository
+# variables in docs/SETUP.md exist, the deploy job is skipped.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/*.md', 'README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    if: vars.AZURE_CLIENT_ID != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # needed for OpenID Connect
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      SEARCH_LOCATION: ${{ vars.SEARCH_LOCATION }}
+      # The app registration from your first 'azd up', so this identity needs no Entra permissions.
+      AUTH_CLIENT_ID: ${{ vars.AUTH_CLIENT_ID }}
+      ENABLE_DOCUMENT_INTELLIGENCE: ${{ vars.ENABLE_DOCUMENT_INTELLIGENCE || 'false' }}
+      ENABLE_MALWARE_SCANNING: ${{ vars.ENABLE_MALWARE_SCANNING || 'false' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: Azure/setup-azd@v2
+      - name: Check configuration
+        run: |
+          for name in AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_ENV_NAME AZURE_LOCATION AUTH_CLIENT_ID; do
+            [ -n "${!name}" ] || { echo "::error::Repository variable $name is missing. See docs/SETUP.md."; exit 1; }
+          done
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Keep the running image while provisioning
+        run: |
+          count=0
+          if [ "$(az group exists --name "rg-$AZURE_ENV_NAME")" = "true" ]; then
+            count=$(az resource list --resource-group "rg-$AZURE_ENV_NAME" --resource-type Microsoft.App/containerApps --query "length(@)" --output tsv)
+          fi
+          [ "$count" -gt 0 ] && exists=true || exists=false
+          echo "SERVICE_APP_RESOURCE_EXISTS=$exists" >> "$GITHUB_ENV"
+      - name: Sign in with azd
+        run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
+      - run: azd provision --no-prompt
+      - run: azd deploy --no-prompt

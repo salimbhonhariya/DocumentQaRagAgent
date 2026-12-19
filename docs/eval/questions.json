@@ -1,0 +1,13 @@
+[
+  { "question": "How many days of paid annual leave do full-time employees receive?", "file": "employee-handbook.md", "section": "Annual leave", "mustContain": ["25"] },
+  { "question": "When do carried-over leave days expire?", "file": "employee-handbook.md", "section": "Annual leave", "mustContain": ["31 March"] },
+  { "question": "How many days per week may employees work remotely?", "file": "employee-handbook.md", "section": "Remote work", "mustContain": ["3 days"] },
+  { "question": "When must expense claims be submitted?", "file": "employee-handbook.md", "section": "Expenses", "mustContain": ["30 days"] },
+  { "question": "How many weeks of paid parental leave are provided?", "file": "employee-handbook.md", "section": "Parental leave", "mustContain": ["16 weeks"] },
+  { "question": "How many characters must passwords contain?", "file": "security-policy.txt", "mustContain": ["14"] },
+  { "question": "How quickly must stolen laptops be reported?", "file": "security-policy.txt", "mustContain": ["4 hours"] },
+  { "question": "When are unused accounts disabled?", "file": "security-policy.txt", "mustContain": ["90 days"] },
+  { "question": "What is the current stock price of Contoso shares?", "refuse": true },
+  { "question": "Who won the football championship final?", "refuse": true },
+  { "question": "What colour is the office carpet?", "refuse": true }
+]
