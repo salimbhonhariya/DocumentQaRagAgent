@@ -1,7 +1,7 @@
 # Builds the React app and the API into one image. Build from the repository root:
 #   docker build -f src/Api/Dockerfile -t docqa .
 
-FROM node:24-alpine AS web
+FROM node:25-alpine AS web
 WORKDIR /web
 COPY src/Web/package.json src/Web/package-lock.json ./
 RUN npm ci --no-fund --no-audit
