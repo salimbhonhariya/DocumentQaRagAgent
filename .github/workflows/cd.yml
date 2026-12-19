@@ -39,7 +39,7 @@ jobs:
       ENABLE_DOCUMENT_INTELLIGENCE: ${{ vars.ENABLE_DOCUMENT_INTELLIGENCE || 'false' }}
       ENABLE_MALWARE_SCANNING: ${{ vars.ENABLE_MALWARE_SCANNING || 'false' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: Azure/setup-azd@v2
       - name: Check configuration
         run: |
