@@ -8,7 +8,7 @@ RUN npm ci --no-fund --no-audit
 COPY src/Web/ ./
 RUN npm run build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS api
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS api
 WORKDIR /repo
 COPY global.json Directory.Build.props ./
 COPY src/Api/DocQa.Api.csproj src/Api/
