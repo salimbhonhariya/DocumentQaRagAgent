@@ -53,3 +53,4 @@ Without them, use containers:
 docker run --rm -v "${PWD}:/w" -w /w mcr.microsoft.com/dotnet/sdk:10.0 dotnet test --solution DocQa.slnx --artifacts-path /tmp/a
 docker run --rm -v "${PWD}/src/Web:/w" -v docqa-node:/w/node_modules -w /w node:24-alpine sh -c "npm ci && npm run lint && npm test && npm run build"
 ```
+<img width="1901" height="982" alt="RAG" src="https://github.com/user-attachments/assets/d7baa102-2c05-400c-a4be-90cebe3939b5" />
